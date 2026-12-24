@@ -121,6 +121,8 @@
   const modalMeasures = document.getElementById("modal-measures");
   const modalPrice = document.getElementById("modal-price");
   const modalWhatsapp = document.getElementById("modal-whatsapp");
+  const modalImage = modal ? modal.querySelector(".modal-image") : null;
+  const modalPlaceholder = modal ? modal.querySelector(".modal-media .photo-placeholder") : null;
   let lastFocus = null;
 
   function openModal(card) {
@@ -131,12 +133,27 @@
     const measures = card.getAttribute("data-measures") || "POR CONFIRMAR";
     const price = card.getAttribute("data-price") || "Consultar";
     const description = card.getAttribute("data-description") || "Trabajo realizado con dedicación. Consúltenos para más detalles y opciones disponibles.";
+    const image = card.getAttribute("data-image");
 
     if (modalTitle) modalTitle.textContent = name;
     if (modalCategory) modalCategory.textContent = category;
     if (modalDescription) modalDescription.textContent = description;
     if (modalMeasures) modalMeasures.textContent = measures;
     if (modalPrice) modalPrice.textContent = price;
+
+    if (modalImage && modalPlaceholder) {
+      if (image) {
+        modalImage.src = image;
+        modalImage.alt = card.getAttribute("data-image-alt") || name;
+        modalImage.hidden = false;
+        modalPlaceholder.hidden = true;
+      } else {
+        modalImage.removeAttribute("src");
+        modalImage.alt = "";
+        modalImage.hidden = true;
+        modalPlaceholder.hidden = false;
+      }
+    }
 
     if (modalWhatsapp) {
       const msg = "Hola, quisiera consultar por: " + name + (measures && measures !== "POR CONFIRMAR" ? " (medidas: " + measures + ")" : "") + ". ¿Me podría dar más información?";

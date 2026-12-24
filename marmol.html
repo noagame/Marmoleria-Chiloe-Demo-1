@@ -22,8 +22,11 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html" aria-label="Inicio Marmolería Chiloé">
-        <span class="brand-main">Marmolería Chiloé</span>
-        <span class="brand-sub">Tradición y oficio en mármol</span>
+        <img class="brand-logo" src="assets/logo.webp" alt="">
+        <span class="brand-copy">
+          <span class="brand-main">Marmolería Chiloé</span>
+          <span class="brand-sub">Tradición y oficio en mármol</span>
+        </span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menú">
         <span class="menu-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -80,13 +83,11 @@
             data-category="Mármol"
             data-measures="POR CONFIRMAR"
             data-price="Consultar"
+            data-image="assets/placa-libro.webp"
+            data-image-alt="Trabajo en mármol con forma de libro"
             data-description="Placa de mármol en forma de libro, una opción clásica y significativa. Podemos orientarte sobre medidas y acabados disponibles.">
             <div class="product-media">
-              <div class="photo-placeholder">
-                <div class="ph-icon">✦</div>
-                <div class="ph-label">Foto pendiente</div>
-                <p class="ph-sub">Placa tipo libro</p>
-              </div>
+              <img class="product-photo" src="assets/placa-libro.webp" alt="Trabajo en mármol con forma de libro">
             </div>
             <div class="product-body">
               <span class="product-category">Mármol</span>
@@ -278,6 +279,7 @@
       <button class="modal-close" type="button" aria-label="Cerrar" data-modal-close>&times;</button>
       <div class="modal-layout">
         <div class="modal-media">
+          <img class="modal-image" alt="" hidden>
           <div class="photo-placeholder">
             <div class="ph-icon">✦</div>
             <div class="ph-label">Foto pendiente</div>
