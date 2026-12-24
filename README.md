@@ -19,7 +19,7 @@ python3 -m http.server 3000
 ```
 
 ## Despliegue en Vercel
-Sitio 100% estático: en Vercel elige **Add New → Project**,importa este repositorio y deja la configuración por defecto (Framework Preset: *Other*, Root Directory: `./`). No requiere comandos de build ni variables de entorno.
+Sitio 100% estático: en Vercel elige **Add New → Project**, importa este repositorio y deja la configuración por defecto (Framework Preset: *Other*, Root Directory: `./`). No requiere comandos de build ni variables de entorno.
 
 ## Antes de publicar al cliente
 Edita `CONFIG` al inicio de `app.js` con los datos confirmados:
