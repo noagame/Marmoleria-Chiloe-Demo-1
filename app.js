@@ -19,10 +19,11 @@
   const WA_PLACEHOLDER = /X{5,}/i;
 
   function buildWhatsAppUrl(message) {
-    const num = (CONFIG.whatsappNumero || "").replace(/[^\d]/g, "");
+    const raw = (CONFIG.whatsappNumero || "").trim();
+    const num = raw.replace(/[^\d]/g, "");
     const text = encodeURIComponent(message || "Hola, quisiera consultar por sus productos.");
-    if (!num || WA_PLACEHOLDER.test(num)) {
-      // Fallback: abre WhatsApp con mensaje (el usuario deberá elegir contacto) o muestra aviso
+    if (!num || WA_PLACEHOLDER.test(raw) || num.length < 8) {
+      // Fallback: abre WhatsApp con mensaje (el usuario deberá elegir contacto)
       return "https://wa.me/?text=" + text;
     }
     return "https://wa.me/" + num + "?text=" + text;
